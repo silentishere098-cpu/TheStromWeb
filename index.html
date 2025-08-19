@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strom - Cybernetic CEO of Strom Empire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --bg-dark: #050510; /* Ultra-deep space */
+            --neon-red: #ff004f; /* Intense, glowing red */
+            --neon-blue: #00bfff; /* Electric, vibrant blue */
+            --text-main: #f8f8ff; /* Near white with a hint of warmth */
+            --text-secondary: #a9b7c6; /* Soft, muted grey-blue */
+            --shadow-red: rgba(255, 0, 79, 0.7); /* Red neon glow shadow */
+            --shadow-blue: rgba(0, 191, 255, 0.6); /* Blue neon glow shadow */
+
+            --font-heading: 'Bebas Neue', sans-serif; /* Striking, modern, uppercase */
+            --font-body: 'Fira Code', monospace; /* Clean, techy, coding vibe */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            overflow-x: hidden;
+            letter-spacing: 0.8px; /* Subtle text spacing */
+            /* Animated gradient background */
+            background: linear-gradient(270deg, #09004d, #000851, #000000);
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Loading Screen Styles --- */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+            /* Neon grid background */
+            background-image: radial-gradient(circle, rgba(0,0,0,0) 1px, var(--bg-dark) 1px);
+            background-size: 20px 20px;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-family: var(--font-heading);
+            font-size: 4em;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--shadow-blue), 0 0 20px var(--shadow-blue), 0 0 30px var(--shadow-red);
+            animation: neon-glow 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon-glow {
+            0% { text-shadow: 0 0 5px var(--shadow-blue), 0 0 10px var(--shadow-blue), 0 0 15px var(--shadow-red); }
+            100% { text-shadow: 0 0 8px var(--shadow-blue), 0 0 18px var(--shadow-blue), 0 0 25px var(--shadow-red); }
+        }
+
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(0, 191, 255, 0.1);
+            border-top: 8px solid var(--neon-red);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite, pulse 1.5s ease-in-out infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .loader-text {
+            font-size: 1.3em;
+            color: var(--text-secondary);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+            animation: flicker 1s linear infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* --- Main Content Styles --- */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease-out 0.8s;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 60px auto;
+            padding: 40px;
+            border-radius: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 191, 255, 0.1); /* Subtle blue border */
+            overflow: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 70px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed rgba(255, 0, 79, 0.3); /* Red dashed border */
+            position: relative;
+        }
+
+        header:before, header:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(to right, var(--neon-red), var(--neon-blue));
+            border-radius: 3px;
+        }
+        header:before {
+            left: 10%;
+        }
+        header:after {
+            right: 10%;
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 5em;
+            margin-bottom: 20px;
+            color: var(--neon-red);
+            text-shadow: 0 0 15px var(--shadow-red), 0 0 30px var(--shadow-red);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: glitch 1.5s steps(5, end) infinite; /* Glitch effect */
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+
+        header p {
+            font-size: 1.5em;
+            color: var(--text-secondary);
+            font-weight: 400;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+            letter-spacing: 1px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            border-radius: 15px;
+            background-color: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 7px 30px rgba(0, 0, 0, 0.8);
+            padding: 50px;
+            position: relative;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--neon-red), transparent);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        section:after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -30px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--neon-blue), transparent);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 3em;
+            color: var(--neon-blue);
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--neon-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--shadow-blue);
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            z-index: 1;
+            position: relative;
+        }
+
+        .info-table td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+
+        .info-table td:first-child {
+            font-weight: 500;
+            color: var(--neon-red);
+            width: 35%;
+            text-shadow: 0 0 5px var(--shadow-red);
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .skills-list li {
+            background-color: rgba(255, 0, 79, 0.15);
+            color: var(--text-main);
+            padding: 12px 25px;
+            border-radius: 40px;
+            margin: 10px;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 0, 79, 0.2);
+            text-shadow: 0 0 5px var(--shadow-red);
+            cursor: pointer;
+        }
+        .skills-list li:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 5px 15px var(--shadow-red);
+            background-color: rgba(255, 0, 79, 0.25);
+        }
+
+        .channels-section {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(to right, var(--neon-red), var(--neon-blue));
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.3em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 12px var(--shadow-red);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .channel-link:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 18px var(--shadow-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px dashed rgba(0, 191, 255, 0.3);
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 4em;
+            }
+            header p {
+                font-size: 1.3em;
+            }
+            h2 {
+                font-size: 2.5em;
+            }
+            .info-table td {
+                display: block;
+                text-align: center;
+            }
+            .info-table td:first-child {
+                text-align: center;
+                font-weight: normal;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .skills-list li {
+                margin: 7px 5px;
+                font-size: 1em;
+                padding: 10px 20px;
+            }
+            .channel-link {
+                font-size: 1.2em;
+                padding: 18px 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 3em;
+            }
+            header p {
+                font-size: 1.1em;
+            }
+            h2 {
+                font-size: 2em;
+            }
+            .skills-list li {
+                font-size: 0.9em;
+            }
+            .channel-link {
+                font-size: 1.1em;
+            }
+            .loader-logo {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader-logo">Strom Empire</div>
+        <div class="loader-spinner"></div>
+        <p id="loadingText" class="loader-text">Calibrating Cybernetic Interface...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <div class="container">
+            <header>
+                <h1>Strom</h1>
+                <p>Cybernetic CEO of <span style="color: var(--neon-red);">𓆰𓆩⃟👑𝐒ᴛᴏʀᴍ 𝐄ᴍᴘɪʀᴇ 🔱⃟🍁</span></p>
+            </header>
+
+            <section id="details">
+                <h2>Core Data</h2>
+                <table class="info-table">
+                    <tr>
+                        <td>Name</td>
+                        <td>Strom</td>
+                    </tr>
+                    <tr>
+                        <td>Username</td>
+                        <td>@str0m_fr</td>
+                    </tr>
+                    <tr>
+                        <td>Title</td>
+                        <td>Overlord of 𓆰𓆩⃟👑𝐒ᴛᴏʀᴍ 𝐄ᴍᴘɪʀᴇ 🔱⃟🍁</td>
+                    </tr>
+                    <tr>
+                        <td>Studying</td>
+                        <td>ERROR: System Undefined</td>
+                    </tr>
+                    <tr>
+                        <td>Caste</td>
+                        <td>Augmented Human</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="skills">
+                <h2>Technological Prowess</h2>
+                <ul class="skills-list">
+                    <li>Python Development</li>
+                    <li>Advanced Security Bypassing</li>
+                    <li>RDP Exploitation</li>
+                    <li>Financial Intrusion Tactics</li>
+                    <li>Digital Content Manipulation</li>
+                    <li>Unban Algorithms</li>
+                    <li>Strategic Entrepreneurship</li>
+                    <li>Data Plundering & Exploitation</li>
+                </ul>
+            </section>
+
+            <section id="channels" class="channels-section">
+                <h2>Enter the Empire</h2>
+                <a href="https://t.me/Str0mx_empire" class="channel-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    Navigate to Strom Empire
+                </a>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Strom Empire. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Loading Screen Logic ---
+        const loadingScreen = document.getElementById('loadingScreen');
+        const mainContent = document.getElementById('mainContent');
+        const loadingText = document.getElementById('loadingText');
+
+        const loadingStages = [
+            { text: "Booting Cybernetic Systems...", duration: 1000 },
+            { text: "Establishing Neural Link...", duration: 1500 },
+            { text: "Decrypting Core Protocols...", duration: 1800 },
+            { text: "Initializing Global Domination...", duration: 1200 }
+        ];
+
+        let currentStage = 0;
+        let totalDuration = 0;
+        loadingStages.forEach(stage => totalDuration += stage.duration);
+
+        function runLoading() {
+            if (currentStage < loadingStages.length) {
+                loadingText.textContent = loadingStages[currentStage].text;
+                setTimeout(() => {
+                    currentStage++;
+                    runLoading();
+                }, loadingStages[currentStage - 1].duration);
+            } else {
+                // Hide loading screen after all stages
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    mainContent.classList.add('visible');
+                }, 300);
+            }
+        }
+
+        window.onload = runLoading;
+        setTimeout(() => {
+            if (!loadingScreen.classList.contains('hidden')) {
+                loadingScreen.classList.add('hidden');
+                mainContent.classList.add('visible');
+            }
+        }, totalDuration + 500);
+
+        // --- Scroll Animation Logic for Sections ---
+        const sections = document.querySelectorAll('section');
+
+        const checkVisibility = () => {
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const viewportHeight = window.innerHeight;
+
+                if (sectionTop < viewportHeight * 0.8) {
+                    section.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', checkVisibility);
+        checkVisibility();
+    </script>
+</body>
+</html>
